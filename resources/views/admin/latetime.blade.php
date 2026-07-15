@@ -53,7 +53,7 @@
 
                                 <tr>
                                     <td>{{ $latetime->latetime_date }}</td>
-                                    <td>{{ $latetime->emp_id }}</td>
+                                    <td>JTL-{{ $latetime->emp_id }}</td>
                                     <td>{{ $latetime->employee->name }}</td>
                                     <td>{{ $latetime->duration }}</td>
                                     <td>{{ $latetime->employee->schedules->first()->time_in }} </td>

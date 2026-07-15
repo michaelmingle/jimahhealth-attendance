@@ -51,8 +51,8 @@
 
                                         <tr>
                                             <td>{{ $attendance->attendance_date }}</td>
-                                            <td>{{ $attendance->emp_id }}</td>
-                                            <td>{{ $attendance->employee->name }}</td>
+                                            <td>JTL-{{ $attendance->emp_id }}</td>
+                                            <td>{{ $attendance->employee->name ?? '' }}</td>
                                             <td>{{ $attendance->attendance_time }}
                                                 @if ($attendance->status == 1)
                                                     <span class="badge badge-primary badge-pill float-right">On Time</span>
@@ -61,8 +61,8 @@
                                                 @endif
                                             </td>
 
-                                            <td>{{ $attendance->employee->schedules->first()->time_in }} </td>
-                                            <td>{{ $attendance->employee->schedules->first()->time_out }}</td>
+                                            <td>{{ optional(optional(optional($attendance->employee)->schedules)->first())->time_in }}</td>
+                                            <td>{{ optional(optional(optional($attendance->employee)->schedules)->first())->time_out }}</td>
                                         </tr>
 
                                     @endforeach

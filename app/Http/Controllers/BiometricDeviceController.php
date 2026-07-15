@@ -102,7 +102,7 @@ class BiometricDeviceController extends Controller
         try {
             $fingerDevice->delete();
         } catch (\Exception $e) {
-            toast("Failed to delete {$fingerDevice->name}", 'error');
+            flash()->error('Oops', "Failed to delete {$fingerDevice->name}");
         }
 
         flash()->success('Success', 'Biometric Device deleted successfully !');
@@ -183,7 +183,7 @@ class BiometricDeviceController extends Controller
                     $lve_table->leave_date = date('Y-m-d', strtotime($value['timestamp']));
                     $lve_table->type = $value['type'];
 
-                    if (!($employee->schedules->first()->time_out<=$lve_table->leave_time)) {
+                    if (!($employee->schedules->first()->time_out>=$lve_table->leave_time)) {
                         $lve_table->status = 0;
                         
                     } 

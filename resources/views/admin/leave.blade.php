@@ -55,7 +55,7 @@
 
                                 <tr>
                                     <td>{{$leave->leave_date}}</td>
-                                    <td>{{$leave->emp_id}}</td>
+                                    <td>JTL-{{$leave->emp_id}}</td>
                                     <td>{{$leave->employee->name}}</td>
                                     <td>{{$leave->leave_time}}
                                         @if( $leave->status == 1 )

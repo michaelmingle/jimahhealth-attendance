@@ -4,6 +4,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\FingerDevicesControlller;
+use App\Jobs\ClearAttendanceJob;
 
 Route::get('/', function () {
     return view('welcome');

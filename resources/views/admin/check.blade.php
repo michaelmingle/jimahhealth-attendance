@@ -53,7 +53,7 @@
                                 <tr>
                                     <td>{{ $employee->name }}</td>
                                     <td>{{ $employee->position }}</td>
-                                    <td>{{ $employee->id }}</td>
+                                    <td>JTL-{{ $employee->id }}</td>
 
 
 
