@@ -14,16 +14,6 @@
 
                 </a>
 
-                {{-- <a class="btn btn-primary"
-
-                   href="{{ route('finger_device.get.attendance') }}">
-
-                    <i class="fas fa-cogs"></i>
-
-                    Run Attendance Queue
-
-                </a> --}}
-
                 <a class="btn btn-primary"
 
                    href="{{ route('finger_device.clear.attendance') }}">
@@ -100,12 +90,6 @@
 
                     </thead>
 
-                    @php
-
-                        $helper = new \App\Helpers\FingerHelper();
-
-                    @endphp
-
                     <tbody>
 
                     @foreach($devices as $key => $finger_device)
@@ -140,13 +124,7 @@
 
                             <td>
 
-                                @php
-
-                                    $device = $helper->init($finger_device->ip);
-
-                                @endphp
-
-                                @if($helper->getStatus($device))
+                                @if($finger_device->last_seen_at && $finger_device->last_seen_at->gt(now()->subMinutes(15)))
 
                                     <div class="badge badge-success">
 
@@ -154,39 +132,27 @@
 
                                     </div>
 
-                                @else
+                                    <small class="text-muted">Synced {{ $finger_device->last_seen_at->diffForHumans() }}</small>
+
+                                @elseif($finger_device->last_seen_at)
 
                                     <div class="badge badge-danger">
 
-                                        Deactivate
+                                        Offline
+
+                                    </div>
+
+                                    <small class="text-muted">Last synced {{ $finger_device->last_seen_at->diffForHumans() }}</small>
+
+                                @else
+
+                                    <div class="badge badge-secondary">
+
+                                        Never synced
 
                                     </div>
 
                                 @endif
-
-                                
-
-                                    <a class="btn btn-xs btn-outline-success"
-
-                                       href="{{ route('finger_device.add.employee', $finger_device->id) }}">
-
-                                        <i class="fas fa-plus"></i>
-
-                                        Add Employee
-
-                                    </a>
-                                    
-                                    <a class="btn btn-xs btn-outline-success"
-
-                                       href="{{ route('finger_device.get.attendance', $finger_device->id) }}">
-
-                                        <i class="fas fa-plus"></i>
-
-                                        Get Attendance
-
-                                    </a>
-
-                                
 
                             </td>
 

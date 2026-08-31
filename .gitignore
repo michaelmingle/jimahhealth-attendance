@@ -13,3 +13,7 @@ yarn-error.log
 /.idea
 /.vscode
 resources/views/clock.blade.php
+/device-agent/vendor
+/device-agent/config.php
+/device-agent/composer.lock
+/device-agent/sync.log

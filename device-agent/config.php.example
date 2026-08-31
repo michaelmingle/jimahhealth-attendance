@@ -1,0 +1,15 @@
+<?php
+
+// Copy this file to config.php and fill in your values.
+// config.php is gitignored — it holds a live API token, don't commit it.
+
+return [
+    // Base URL of the hosted attendance app, no trailing slash.
+    'cloud_base_url' => 'https://office.jimahhealth.com',
+
+    // Get this by running, on the server: php artisan agent:make-token you@jimahhealth.com
+    'api_token' => '',
+
+    // Seconds to wait for a response from the cloud app.
+    'http_timeout' => 15,
+];

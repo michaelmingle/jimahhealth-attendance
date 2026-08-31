@@ -58,6 +58,26 @@
 
                 <div class="form-group">
 
+                    <label for="serialNumber">{{ trans('cruds.finger_device.fields.serialNumber') }}</label>
+
+                    <input class="form-control {{ $errors->has('serialNumber') ? 'is-invalid' : '' }}" type="text"
+
+                           name="serialNumber"
+
+                           id="serialNumber" value="{{ old('serialNumber', '') }}">
+
+                    @if($errors->has('serialNumber'))
+
+                        <span class="text-danger">{{ $errors->first('serialNumber') }}</span>
+
+                    @endif
+
+                    <span class="help-block">Optional. Leave blank if unknown &mdash; the device agent does not require it.</span>
+
+                </div>
+
+                <div class="form-group">
+
                     <button class="btn btn-danger" type="submit">
 
                         {{ trans('global.save') }}

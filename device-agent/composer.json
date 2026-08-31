@@ -1,0 +1,11 @@
+{
+    "name": "jimahhealth/device-agent",
+    "description": "Runs on an office-LAN machine, polls ZKTeco fingerprint devices, and pushes attendance data to the hosted attendance app over HTTPS.",
+    "type": "project",
+    "require": {
+        "php": "^7.4|^8.0",
+        "ext-sockets": "*",
+        "rats/zkteco": "^1.0",
+        "guzzlehttp/guzzle": "^7.0"
+    }
+}

@@ -34,8 +34,6 @@ Route::group(['middleware' => ['auth', 'Role'], 'roles' => ['admin']], function 
     Route::resource('/finger_device', '\App\Http\Controllers\BiometricDeviceController');
 
     Route::delete('finger_device/destroy', '\App\Http\Controllers\BiometricDeviceController@massDestroy')->name('finger_device.massDestroy');
-    Route::get('finger_device/{fingerDevice}/employees/add', '\App\Http\Controllers\BiometricDeviceController@addEmployee')->name('finger_device.add.employee');
-    Route::get('finger_device/{fingerDevice}/get/attendance', '\App\Http\Controllers\BiometricDeviceController@getAttendance')->name('finger_device.get.attendance');
     // Temp Clear Attendance route
     Route::get('finger_device/clear/attendance', function () {
         $midnight = \Carbon\Carbon::createFromTime(23, 50, 00);
